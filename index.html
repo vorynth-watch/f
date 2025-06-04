@@ -1,87 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vorynth</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vorynth Watches</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
   <style>
-    /* Custom dark blue-black */
-    .nav-bg {
-      background-color: #191970;
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background-color: #f5f5f5;
+      color: #1a1a1a;
+    }
+a
+    .navbar {
+      background-color: #0c0c0c;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      position: relative;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #2ecc71;
+    }
+
+    .brand {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 3rem 1rem 2rem 1rem;
+      background-color: white;
+    }
+
+    .intro h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .intro p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .cta-button {
+      background-color: #004c45;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background-color: #007c6d;
+    }
+
+    .catalog {
+      padding: 3rem 1rem;
+    }
+
+    .product {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      border-top: 1px solid #ccc;
+      padding: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .product:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .product img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .description-box {
+      max-width: 400px;
+    }
+
+    .description-box h2 {
+      color: #004c45;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .description-box p {
+      font-size: 1rem;
+    }
+
+    footer {
+      background-color: #0c0c0c;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .product {
+        flex-direction: column !important;
+      }
+
+      .product img {
+        width: 90vw;
+        height: 90vw;
+      }
+
+      .description-box {
+        padding: 0 1rem;
+        text-align: center;
+      }
     }
   </style>
 </head>
-<body class="bg-white text-gray-900 font-serif">
-
-  <!-- Header -->
-  <header class="nav-bg text-white">
-    <div class="flex justify-between items-center px-6 py-4">
-      <h1 class="text-2xl font-semibold">Vorynth</h1>
-
-      <!-- Hamburger button (mobile) -->
-      <button class="md:hidden" id="menu-toggle" aria-label="Toggle Menu">
-        <svg class="w-6 h-6" fill="none" stroke="white" stroke-width="2"
-             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round"
-                d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
-
-      <!-- Desktop menu -->
-      <nav class="hidden md:flex space-x-6 text-sm">
-        <a href="#" class="hover:underline">Home</a>
-        <a href="#" class="hover:underline">Collection</a>
-      </nav>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#catalog">Catalog</a>
     </div>
+    <div class="brand">Vorynth</div>
+    <div style="width: 25%;"></div>
+  </div>
 
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 text-sm flex flex-col space-y-2">
-      <a href="#" class="hover:underline">Home</a>
-      <a href="#" class="hover:underline">Collection</a>
-    </div>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="relative h-[70vh] bg-cover bg-center" style="background-image: url('watch1.jpeg');">
-    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center">
-      <div class="text-center text-white px-4">
-        <h2 class="text-3xl md:text-5xl font-light tracking-wider">Luxury in Every Tick</h2>
-      </div>
-    </div>
+  <!-- Intro -->
+  <section class="intro" id="home">
+    <h1>Vorynth<sup>™</sup> Luxury Sports Watches</h1>
+    <p>Where automotive passion meets timekeeping precision. Our watches are inspired by the dynamic design and engineering of high-performance cars.</p>
+    <button class="cta-button">Shop Now</button>
   </section>
 
-  <!-- Collection Section -->
-  <section class="py-12 px-6 md:px-16">
-    <h3 class="text-2xl font-light mb-8 text-center">Our Collection</h3>
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-10">
-      <div>
-        <img src="watch2.jpg" alt="Watch 1" class="w-full rounded-xl shadow-md" />
-        <p class="mt-4 text-center text-lg">Celestial Chronograph</p>
+  <!-- Catalog -->
+  <section class="catalog" id="catalog">
+    <div class="product">
+      <img src="61Df2w5RyzL._AC_UY1000_.jpg" alt="Red Brake Caliper Spinner">
+      <div class="description-box">
+        <h2>Red Brake Caliper Spinner</h2>
+        <p>Combining strength and detail, this model features a rotating dial mimicking a sports wheel, accented by a bold red brake caliper.</p>
       </div>
-      <div>
-        <img src="watch3.jpg" alt="Watch 2" class="w-full rounded-xl shadow-md" />
-        <p class="mt-4 text-center text-lg">Eternal Moonphase</p>
+    </div>
+
+    <div class="product">
+      <img src="61hFCUrmBzL._AC_UY1000_DpWeblab_.jpg" alt="Precision Rim Design">
+      <div class="description-box">
+        <h2>Precision Rim Design</h2>
+        <p>Crafted with automotive precision, this timepiece merges performance and aesthetics with a sleek black and red contrast.</p>
       </div>
-      <div>
-        <img src="watch4.jpg" alt="Watch 3" class="w-full rounded-xl shadow-md" />
-        <p class="mt-4 text-center text-lg">Classic Perpetual</p>
+    </div>
+
+    <div class="product">
+      <img src="9937-6.webp" alt="Neon Green Speed Edition">
+      <div class="description-box">
+        <h2>Neon Green Speed Edition</h2>
+        <p>Vibrant green highlights add a high-energy twist to this watch, perfect for those who love speed and style.</p>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="ferrari-spinning-wheel-watch.jpg" alt="Metallic Rotor Elegance">
+      <div class="description-box">
+        <h2>Metallic Rotor Elegance</h2>
+        <p>Showcasing metallic accents and a futuristic design, this piece captures the essence of luxury motorsports.</p>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="ferrari-spinning-wheel-watch-500x500.webp" alt="Sportline Minimal Red">
+      <div class="description-box">
+        <h2>Sportline Minimal Red</h2>
+        <p>A minimalist approach with sleek red details and a bold brake rotor centerpiece. Pure automotive inspiration.</p>
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-gray-100 mt-16 py-6 text-center text-sm text-gray-600">
-    © 2025 Vorynth. All rights reserved.
+  <footer>
+    &copy; 2025 Vorynth. All rights reserved.
   </footer>
-
-  <!-- Script -->
-  <script>
-    document.getElementById("menu-toggle").addEventListener("click", () => {
-      const menu = document.getElementById("mobile-menu");
-      menu.classList.toggle("hidden");
-    });
-  </script>
-
 </body>
 </html>
